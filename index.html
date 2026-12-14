@@ -1,233 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seung-Hwan (Peter) Bang | Hardware Product Engineer | Product Certification & Regulatory Compliance</title>
-    <style>
-        :root{
-            --ink:#0b1220; --navy:#102a43; --blue:#2563eb; --cyan:#38bdf8;
-            --bg:#f6f8fb; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0;
-        }
-        *{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth}
-        body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;color:var(--text);background:var(--bg)}
-        .topbar{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
-        .topbar-inner{max-width:1080px;margin:auto;padding:.85rem 1.5rem;display:flex;justify-content:space-between;align-items:center;color:#fff}
-        .brand{font-weight:700;letter-spacing:-.02em}
-        .nav{display:flex;gap:1.4rem;font-size:.9rem}
-        .nav a{color:#cbd5e1;text-decoration:none}
-        .nav a:hover{color:#fff}
-        header{background:radial-gradient(circle at 85% 15%,rgba(56,189,248,.28),transparent 34%),linear-gradient(135deg,#08111f,#102a43 58%,#164e7e);color:#fff;padding:4.5rem 1.5rem 4rem}
-        .header-container{max-width:1080px;margin:auto;display:grid;grid-template-columns:168px 1fr;gap:2.2rem;align-items:center}
-        .profile-img-container{width:168px;height:168px;border-radius:28px;border:1px solid rgba(255,255,255,.35);overflow:hidden;background:#1e293b;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-        .profile-img{width:100%;height:100%;object-fit:cover}
-        .eyebrow{color:var(--cyan);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.7rem}
-        header h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.045em;margin-bottom:.7rem}
-        header .title-tag{font-size:1.18rem;color:#dbeafe;font-weight:600;margin-bottom:.55rem}
-        header .location-info{color:#b6c6d8;margin-bottom:1.5rem}
-        .contact-buttons{display:flex;gap:.7rem;flex-wrap:wrap}
-        .contact-buttons a{color:#fff;background:var(--blue);padding:.68rem 1.15rem;border-radius:999px;text-decoration:none;font-weight:650;font-size:.92rem}
-        .contact-buttons a:last-child{background:transparent;border:1px solid rgba(255,255,255,.45)}
-        .contact-buttons a:hover{filter:brightness(1.12)}
-        .metrics{max-width:1080px;margin:-2rem auto 0;padding:0 1.5rem;position:relative}
-        .metrics-grid{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 45px rgba(15,23,42,.10);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
-        .metric{padding:1.35rem 1.2rem;text-align:center;border-right:1px solid var(--line)}
-        .metric:last-child{border-right:0}
-        .metric strong{display:block;font-size:1.65rem;color:var(--navy);letter-spacing:-.03em}
-        .metric span{font-size:.86rem;color:var(--muted)}
-        .container{max-width:1080px;margin:auto;padding:3.2rem 1.5rem 2rem}
-        section{margin-bottom:3.4rem}
-        h2{font-size:1.55rem;color:var(--ink);letter-spacing:-.03em;margin-bottom:1.3rem;display:flex;align-items:center;gap:.8rem}
-        h2:after{content:"";height:1px;background:var(--line);flex:1}
-        .summary-card{background:var(--card);padding:1.7rem;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.05);font-size:1.03rem}
-        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1rem}
-        .skill-card{background:var(--card);padding:1.35rem;border:1px solid var(--line);border-radius:18px;transition:transform .2s,box-shadow .2s}
-        .skill-card:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(15,23,42,.09)}
-        .skill-card h3{font-size:1.02rem;color:var(--navy);margin-bottom:.45rem}
-        .skill-card p{color:var(--muted);font-size:.92rem}
-        .skill-tags{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.9rem}
-        .tag{background:#eff6ff;color:#1d4ed8;padding:.28rem .62rem;border-radius:999px;font-size:.78rem;font-weight:600}
-        .job-card{background:var(--card);padding:1.55rem;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:18px;margin-bottom:1rem;box-shadow:0 8px 24px rgba(15,23,42,.04)}
-        .job-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:.65rem}
-        .job-title{font-weight:750;font-size:1.12rem;color:var(--ink)}
-        .company-name{color:var(--blue);font-weight:650}
-        .job-date{color:var(--muted);font-size:.88rem;font-weight:600;background:#f1f5f9;padding:.25rem .65rem;border-radius:999px}
-        ul.job-bullets{margin-left:1.15rem}
-        ul.job-bullets li{margin-bottom:.42rem;color:#334155;font-size:.95rem}
-        .edu-item{margin-bottom:.7rem}
-        footer{text-align:center;padding:2rem;background:var(--ink);color:#94a3b8;font-size:.86rem}
-        @media(max-width:760px){
-            .nav{display:none}
-            .header-container{grid-template-columns:1fr;text-align:left}
-            .profile-img-container{width:132px;height:132px}
-            .metrics-grid{grid-template-columns:repeat(2,1fr)}
-            .metric{border-bottom:1px solid var(--line)}
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seung-Hwan (Peter) Bang | Hardware Product Engineer | Product Certification & Regulatory Compliance</title>
+<style>
+:root{--bg:#070b12;--panel:#0d1420;--panel2:#111a29;--line:#22304a;--text:#e7edf7;--muted:#93a4bc;--blue:#4f8cff;--cyan:#45d0c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 80% -10%,rgba(79,140,255,.16),transparent 38%),var(--bg);color:var(--text);line-height:1.65}
+.layout{max-width:1240px;margin:auto;padding:2rem 1.4rem 3rem;display:grid;grid-template-columns:300px 1fr;gap:1.4rem;align-items:start}
+.sidebar{position:sticky;top:2rem;padding:.4rem .4rem 0}
+.profile-img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:1px solid var(--line);display:block;margin-bottom:1.4rem}
+.sidebar h1{font-size:1.75rem;letter-spacing:-.03em;line-height:1.15}
+.handle{color:var(--muted);margin:.25rem 0 1rem}
+.role{font-weight:650;color:#c9d8ee;margin-bottom:1rem}
+.btn{display:block;text-align:center;background:#1b2a42;border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:650;padding:.68rem 1rem;border-radius:10px;margin-bottom:.65rem}
+.btn.primary{background:var(--blue);border-color:var(--blue)}
+.btn:hover{filter:brightness(1.15)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0}
+.tag{border:1px solid var(--line);color:#b9c9df;border-radius:999px;padding:.22rem .65rem;font-size:.78rem}
+.meta{color:var(--muted);font-size:.92rem;display:grid;gap:.45rem;margin-top:1rem}
+.meta a{color:#b9c9df;text-decoration:none}
+main{display:grid;gap:1rem;min-width:0}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.55rem}
+.panel h2{font-size:1.45rem;letter-spacing:-.03em;margin-bottom:.55rem}
+.panel p{color:#c2cfe2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.25rem;text-align:center}
+.stat strong{display:block;font-size:1.9rem;letter-spacing:-.04em}
+.stat span{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.section-title{font-size:1.15rem;margin:.6rem 0 -.2rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.3rem}
+.card h3{font-size:1rem;color:#fff;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.9rem}
+.chip{background:rgba(79,140,255,.13);color:#9fc0ff;border:1px solid rgba(79,140,255,.25);padding:.24rem .6rem;border-radius:999px;font-size:.78rem;font-weight:600}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.4rem;margin-bottom:1rem}
+.job-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+.job-title{font-weight:750;font-size:1.08rem}
+.company{color:var(--blue);font-weight:650}
+.date{color:var(--muted);font-size:.86rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;height:fit-content}
+ul{margin-left:1.15rem;color:#c2cfe2;font-size:.95rem}
+li{margin-bottom:.4rem}
+.edu{display:grid;gap:.7rem;color:#c2cfe2}
+footer{color:var(--muted);text-align:center;padding:1rem;font-size:.86rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.profile-img{width:160px;height:160px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <nav class="topbar"><div class="topbar-inner"><div class="brand">Peter Bang</div><div class="nav"><a href="#summary">Profile</a><a href="#competencies">Expertise</a><a href="#experience">Experience</a><a href="#education">Education</a></div></div></nav>
-
-    <header>
-        <div class="header-container">
-            <div class="profile-img-container">
-                <img src="profile.jpg" alt="Seung-Hwan (Peter) Bang" class="profile-img" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'color:#94a3b8; font-size:2.5rem;\'>PB</span>'">
-            </div>
-            
-            <div><div class="eyebrow">Wireless · IoT · Global Market Access</div><h1>Seung-Hwan (Peter) Bang</h1>
-            <div class="title-tag">Hardware Product Engineer | Product Certification & Regulatory Compliance</div>
-            <div class="location-info">Toronto / Richmond Hill, ON, Canada | 1-647-679-5919 | ceng686@gmail.com</div>
-            
-            <div class="contact-buttons">
-    <a href="https://linkedin.com/in/seunghwanbang/" target="_blank">LinkedIn Profile</a>
-    <a href="mailto:ceng686@gmail.com">Send Email</a>
+<div class="layout">
+<aside class="sidebar">
+<img src="profile.jpg" alt="Seung-Hwan (Peter) Bang" class="profile-img">
+<h1>Seung-Hwan (Peter) Bang</h1>
+<div class="handle">@peterbang-tech</div>
+<div class="role">Hardware Product Engineer<br>Product Certification & Regulatory Compliance</div>
+<a class="btn primary" href="https://linkedin.com/in/seunghwanbang/" target="_blank">LinkedIn Profile</a>
+<a class="btn" href="mailto:ceng686@gmail.com">Send Email</a>
+<div class="tags"><span class="tag">Wireless</span><span class="tag">IoT</span><span class="tag">Carrier Certification</span><span class="tag">Global Market Access</span></div>
+<div class="meta"><span>Richmond Hill / Toronto, ON, Canada</span><span>1-647-679-5919</span><a href="mailto:ceng686@gmail.com">ceng686@gmail.com</a></div>
+</aside>
+<main>
+<section class="panel" id="summary">
+<div class="eyebrow">Profile</div>
+<h2>Certification programs, from lab plan to market access.</h2>
+<p>Regulatory compliance engineer with more than 15 years of experience in wireless device verification and certification. At Geotab, I project-managed global regulatory and carrier certification programs for GO telematics devices and IOX expansion hardware, owning scope, schedule, lab and carrier execution, cost, and launch readiness across more than 17 jurisdictions. Before Geotab, I spent more than 11 years at Bell working on device qualification for major OEM devices. I now work at Telecor on product certification with Intertek and TÜV SÜD.</p>
+</section>
+<section class="stats">
+<div class="stat"><strong>15+</strong><span>Years</span></div>
+<div class="stat"><strong>17+</strong><span>Jurisdictions</span></div>
+<div class="stat"><strong>50%</strong><span>Cycle Reduction</span></div>
+<div class="stat"><strong>Global</strong><span>Market Access</span></div>
+</section>
+<h2 class="section-title" id="competencies">Expertise</h2>
+<section class="grid">
+<div class="card"><h3>Product Certification</h3><p>Regulatory submissions and technical files for wireless and IoT products.</p><div class="chips"><span class="chip">FCC / ISED / CE</span><span class="chip">UKCA / RCM / ANATEL</span><span class="chip">Technical Files</span><span class="chip">Delta Evaluation</span></div></div>
+<div class="card"><h3>Carrier Certification</h3><p>Carrier approvals and field validation for cellular devices.</p><div class="chips"><span class="chip">PTCRB / GCF</span><span class="chip">AT&T / Verizon / T-Mobile</span><span class="chip">Bell / Rogers / TELUS</span><span class="chip">VoLTE / VoWiFi</span></div></div>
+<div class="card"><h3>EMC, Safety & Environmental</h3><p>Evaluations with accredited laboratories and environmental compliance.</p><div class="chips"><span class="chip">EMC / RF / Safety</span><span class="chip">RoHS / REACH / SCIP</span><span class="chip">PFAS / WEEE</span><span class="chip">Proposition 65</span></div></div>
+<div class="card"><h3>Certification Project Management</h3><p>Scope, schedule, cost, process improvement, and launch readiness.</p><div class="chips"><span class="chip">Lab Quotes</span><span class="chip">Sample Verification</span><span class="chip">Process Improvement</span><span class="chip">Cost Reduction</span></div></div>
+</section>
+<h2 class="section-title" id="experience">Experience</h2>
+<section>
+<div class="job"><div class="job-head"><div><div class="job-title">Hardware Product Engineer</div><div class="company">Telecor Inc. · Mississauga, ON</div></div><span class="date">Oct 2026 – Present</span></div><ul><li>Manage product certification and regulatory compliance for eSeries school intercom and communications systems with Intertek and TÜV SÜD.</li><li>Review CDFs, BOMs, schematics, labels, and manuals; assess certification impact of hardware and firmware changes.</li><li>Prepare inspection-ready records and critical-component traceability for quarterly factory inspections.</li><li>Contain certification cost by challenging proposed lab scope, including worst-case CDF/test scope negotiations and a no-retest listing-addition position established with TÜV SÜD.</li></ul></div>
+<div class="job"><div class="job-head"><div><div class="job-title">Product Certification Specialist</div><div class="company">Geotab · Oakville, ON</div></div><span class="date">Aug 2021 – Jan 2025</span></div><ul><li>Project-managed global regulatory and carrier certification programs for GO telematics devices and IOX expansion hardware, owning scope, schedule, lab/carrier execution, cost, and launch readiness.</li><li>Prepared FCC, ISED, CE, UKCA, RCM, and ANATEL submissions and secured approvals in more than 17 jurisdictions.</li><li>Led PTCRB/GCF and carrier approvals with AT&T, T-Mobile, Verizon, Bell, TELUS, Rogers, Vodafone, Telefónica, and Telenor.</li><li>Directed EMC, RF, safety, and environmental evaluations with SGS, Eurofins, Element, Nemko, and TÜV.</li><li>Obtained USAF HERO/HERF/HERP certification for GO9B under MIL-STD-464, with Element as the test lab.</li><li>Improved certification and production-QA processes, reducing cost and cycle time through lab-quote review, re-quote negotiation, internal sample verification, and personally conducted U.S. field testing.</li></ul></div>
+<div class="job"><div class="job-head"><div><div class="job-title">Owner, Business Development & Market Research</div><div class="company">Uzillion Communications Inc.</div></div><span class="date">Feb 2020 – Jul 2021</span></div><ul><li>Researched wireless and IoT business opportunities in North American and East Asian markets, including regional regulatory and carrier-certification requirements.</li></ul></div>
+<div class="job"><div class="job-head"><div><div class="job-title">Technology Specialist</div><div class="company">Bell · Mississauga, ON</div></div><span class="date">Sep 2008 – Jan 2020</span></div><ul><li>Worked on device qualification and verification for Samsung, Apple, Motorola, BlackBerry, and LG devices from development through launch and maintenance releases.</li><li>Conducted RF field trials and over-the-air validation across GSM/WCDMA/LTE and IMS services including VoLTE and VoWiFi.</li><li>Redesigned verification processes and test frameworks, reducing qualification cycle times by 50%.</li></ul></div>
+<div class="job"><div class="job-head"><div><div class="job-title">Terminal Application Specialist</div><div class="company">TELUS</div></div><span class="date">Jul 2007 – Aug 2008</span></div><ul><li>Managed device qualification and standardized test specifications, verifying devices against TELUS network requirements before activation.</li></ul></div>
+<div class="job"><div class="job-head"><div><div class="job-title">Project Manager, Digital Industry Team</div><div class="company">Korea Creative Content Agency · Seoul</div></div><span class="date">Mar 2003 – Apr 2005</span></div><ul><li>Reviewed and evaluated startup business proposals from planning review through budget execution to final audit.</li><li>Installed and operated a mobile test bed to support companies, planning projects that used the facility and managing their budgets and execution.</li><li>Authored white papers on mobile business and industry trends.</li></ul></div>
+<div class="job"><div class="job-head"><div><div class="job-title">Project Manager, Department of Overseas Business</div><div class="company">WiderThan · Seoul</div></div><span class="date">2001 – 2003</span></div><ul><li>Coordinated overseas technology projects and served as technical lead for localization of the Orange Israel project.</li><li>Managed domestic media-content communication channels, including 11 CBS broadcasting channels.</li></ul></div>
+</section>
+<h2 class="section-title" id="education">Education</h2>
+<section class="panel"><div class="edu"><div><strong>Master Certificate in Project Management</strong> — Schulich School of Business, York University (2012)</div><div><strong>Bachelor of Engineering in Computer Engineering</strong> — Catholic University of Korea (2001)</div></div></section>
+<footer>© 2026 Seung-Hwan (Peter) Bang · Richmond Hill, ON, Canada</footer>
+</main>
 </div>
-            </div></div>
-        </div>
-    </header>
-    <div class="metrics"><div class="metrics-grid">
-        <div class="metric"><strong>15+</strong><span>Years in certification</span></div>
-        <div class="metric"><strong>17+</strong><span>Jurisdictions approved</span></div>
-        <div class="metric"><strong>50%</strong><span>Qualification cycle reduction</span></div>
-        <div class="metric"><strong>Global</strong><span>Carrier & lab execution</span></div>
-    </div></div>
-
-    <div class="container">
-        <!-- Executive Profile -->
-        <section id="summary">
-            <h2>Profile</h2>
-            <div class="summary-card">
-                <p>Regulatory compliance engineer with more than 15 years of experience in wireless device verification and certification. At Geotab, I project-managed global regulatory and carrier certification programs for GO telematics devices and IOX expansion hardware, owning scope, schedule, lab and carrier execution, cost, and launch readiness across more than 17 jurisdictions. Before Geotab, I spent more than 11 years at Bell working on device qualification for major OEM devices. I now work at Telecor on product certification with Intertek and TÜV SÜD.</p>
-            </div>
-        </section>
-
-        <!-- Core Competencies -->
-        <section id="competencies">
-            <h2>Expertise</h2>
-            <div class="grid">
-                <div class="skill-card">
-                    <h3>Product Certification</h3>
-                    <p>Regulatory submissions and technical files for wireless and IoT products.</p>
-                    <div class="skill-tags">
-                        <span class="tag">FCC / ISED / CE</span>
-                        <span class="tag">UKCA / RCM / ANATEL</span>
-                        <span class="tag">Technical Files</span>
-                        <span class="tag">Labels & Manuals</span>
-                        <span class="tag">Delta Evaluation</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>Carrier Certification</h3>
-                    <p>Carrier approvals and field validation for cellular devices.</p>
-                    <div class="skill-tags">
-                        <span class="tag">PTCRB / GCF</span>
-                        <span class="tag">AT&T / Verizon / T-Mobile</span>
-                        <span class="tag">Bell / Rogers / TELUS</span>
-                        <span class="tag">Vodafone / Telefónica</span>
-                        <span class="tag">VoLTE / VoWiFi</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>EMC, Safety & Environmental</h3>
-                    <p>Evaluations with accredited laboratories and environmental compliance.</p>
-                    <div class="skill-tags">
-                        <span class="tag">EMC / RF / Safety</span>
-                        <span class="tag">RoHS / REACH / SCIP</span>
-                        <span class="tag">PFAS / WEEE</span>
-                        <span class="tag">California Proposition 65</span>
-                        <span class="tag">C2P Platform</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>Certification Project Management</h3>
-                    <p>Scope, schedule, cost, process improvement, and launch readiness.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Lab Selection & Quotes</span>
-                        <span class="tag">Sample Verification</span>
-                        <span class="tag">Process Improvement</span>
-                        <span class="tag">Cost & Cycle-Time Reduction</span>
-                        <span class="tag">Global Market Access</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Professional Experience -->
-        <section id="experience">
-            <h2>Professional Experience</h2>
-
-            <div class="job-card">
-                <div class="job-header"><div><div class="job-title">Hardware Product Engineer</div><div class="company-name">TELECOR INC. (Mississauga, ON)</div></div><div class="job-date">Oct 2026 – Present</div></div>
-                <ul class="job-bullets">
-                    <li>Manage product certification and regulatory compliance for eSeries school intercom and communications systems with Intertek and TÜV SÜD.</li>
-                    <li>Review CDFs, BOMs, schematics, labels, and manuals; assess certification impact of hardware and firmware changes.</li>
-                    <li>Prepare inspection-ready records and critical-component traceability for quarterly factory inspections.</li>
-                    <li>Contain certification cost by challenging proposed lab scope, including worst-case CDF/test scope negotiations and a no-retest listing-addition position established with TÜV SÜD.</li>
-                </ul>
-            </div>
-            <div class="job-card">
-                <div class="job-header"><div><div class="job-title">Product Certification Specialist</div><div class="company-name">GEOTAB (Oakville, ON)</div></div><div class="job-date">Aug 2021 – Jan 2025</div></div>
-                <ul class="job-bullets">
-                    <li>Project-managed global regulatory and carrier certification programs for GO telematics devices and IOX expansion hardware, owning scope, schedule, lab/carrier execution, cost, and launch readiness.</li>
-                    <li>Prepared FCC, ISED, CE, UKCA, RCM, and ANATEL submissions and secured approvals in more than 17 jurisdictions.</li>
-                    <li>Led PTCRB/GCF and carrier approvals with AT&T, T-Mobile, Verizon, Bell, TELUS, Rogers, Vodafone, Telefónica, and Telenor.</li>
-                    <li>Directed EMC, RF, safety, and environmental evaluations with SGS, Eurofins, Element, Nemko, and TÜV, covering RoHS, REACH, SCIP submissions, PFAS, WEEE, and California Proposition 65.</li>
-                    <li>Obtained USAF HERO/HERF/HERP certification for GO9B under MIL-STD-464, with Element as the test lab.</li>
-                    <li>Improved certification and production-QA processes, reducing cost and cycle time through lab-quote review, re-quote negotiation, internal sample verification before carrier shipment, and personally conducted U.S. field testing.</li>
-                    <li>Logged certification issues, used MyGeotab data to triage firmware, chipset, or device causes, and directed responsible teams to deep-dive and fix them.</li>
-                </ul>
-            </div>
-            <div class="job-card">
-                <div class="job-header"><div><div class="job-title">Owner, Business Development & Market Research</div><div class="company-name">UZILLION COMMUNICATIONS INC.</div></div><div class="job-date">Feb 2020 – Jul 2021</div></div>
-                <ul class="job-bullets"><li>Researched wireless and IoT business opportunities in North American and East Asian markets, including regional regulatory and carrier-certification requirements.</li></ul>
-            </div>
-            <div class="job-card">
-                <div class="job-header"><div><div class="job-title">Technology Specialist</div><div class="company-name">BELL (Mississauga, ON)</div></div><div class="job-date">Sep 2008 – Jan 2020</div></div>
-                <ul class="job-bullets">
-                    <li>Worked on device qualification and verification for Samsung, Apple, Motorola, BlackBerry, and LG devices from development through launch and maintenance releases.</li>
-                    <li>Conducted RF field trials and over-the-air validation across GSM/WCDMA/LTE and IMS services including VoLTE and VoWiFi.</li>
-                    <li>Redesigned verification processes and test frameworks, reducing qualification cycle times by 50%.</li>
-                </ul>
-            </div>
-            <div class="job-card">
-                <div class="job-header"><div><div class="job-title">Terminal Application Specialist</div><div class="company-name">TELUS</div></div><div class="job-date">Jul 2007 – Aug 2008</div></div>
-                <ul class="job-bullets"><li>Managed device qualification and standardized test specifications, verifying devices against TELUS network requirements before activation.</li></ul>
-            </div>
-            <div class="job-card">
-                <div class="job-header"><div><div class="job-title">Project Manager, Digital Industry Team</div><div class="company-name">KOREA CREATIVE CONTENT AGENCY (Seoul, South Korea)</div></div><div class="job-date">Mar 2003 – Apr 2005</div></div>
-                <ul class="job-bullets">
-                    <li>Reviewed and evaluated startup business proposals from planning review through budget execution to final audit.</li>
-                    <li>Installed and operated a mobile test bed to support companies, planning projects that used the facility and managing their budgets and execution.</li>
-                    <li>Authored white papers on mobile business and industry trends.</li>
-                </ul>
-            </div>
-            <div class="job-card">
-                <div class="job-header"><div><div class="job-title">Project Manager, Department of Overseas Business</div><div class="company-name">WIDERTHAN (Seoul, South Korea)</div></div><div class="job-date">2001 – 2003</div></div>
-                <ul class="job-bullets">
-                    <li>Coordinated overseas technology projects and served as technical lead for localization of the Orange Israel project.</li>
-                    <li>Managed domestic media-content communication channels, including 11 CBS broadcasting channels.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section id="education">
-            <h2>Education & Professional Credentials</h2>
-            <div class="summary-card">
-                <div class="edu-item">
-                    <strong>Master Certificate in Project Management</strong> — Schulich School of Business, York University (2012)
-                </div>
-                <div class="edu-item">
-                    <strong>Bachelor of Engineering in Computer Engineering</strong> — Catholic University of Korea (2001)
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <footer>
-        <p>&copy; 2026 Seung-Hwan (Peter) Bang. All rights reserved. | Richmond Hill, ON, Canada</p>
-    </footer>
-
 </body>
 </html>
